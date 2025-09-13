@@ -36,7 +36,7 @@ const Login: React.FC = () => {
       setLoading(true);
       await new Promise((resolve) => setTimeout(resolve, 1500));
       console.log("Logged in!");
-      navigate(protectedRoutes.ROOT, { replace: true })
+      navigate(protectedRoutes.PRODUCTS, { replace: true })
     } catch (err) {
       toastr.error("Invalid credentials.");
       console.error("Login failed:", err);

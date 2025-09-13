@@ -1,10 +1,11 @@
 
 export const unprotectedRoutes = {
   ROOT: "/",
-  LOGIN: "login",
+  LOGIN: "/login",
 };
 
 export const protectedRoutes = {
   ROOT: "/home",
-  PROFILE: "profile"
+  PRODUCTS: "/home/products",
+  CATEGORY: "/home/categories"
 };

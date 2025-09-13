@@ -2,9 +2,9 @@ import { HashRouter, Route, Routes } from "react-router"
 import AuthLayout from "./components/layout/auth/layout"
 import HomeLayout from "./components/layout/home/layout"
 import Login from "./pages/login"
-import Home from "./pages/home"
-import Profile from "./pages/profile"
+import Products from "./pages/products"
 import { protectedRoutes, unprotectedRoutes } from "./config/routes"
+import Category from "./pages/category"
 
 function App() {
 
@@ -15,8 +15,8 @@ function App() {
           <Route path={unprotectedRoutes.LOGIN} element={<Login />} />
         </Route>
         <Route path={protectedRoutes.ROOT} element={<HomeLayout />}>
-          <Route index element={<Home />} />
-          <Route path={protectedRoutes.PROFILE} element={<Profile />} />
+          <Route path={protectedRoutes.PRODUCTS} element={<Products />} />
+          <Route path={protectedRoutes.CATEGORY} element={<Category />} />
         </Route>
       </Routes>
     </HashRouter>

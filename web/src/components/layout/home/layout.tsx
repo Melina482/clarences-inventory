@@ -1,22 +1,28 @@
-import { Outlet, useNavigate } from "react-router"
+import { Outlet, useLocation, useNavigate } from "react-router"
 import { useAuth } from "../../../contexts/auth.context";
 import { Toaster } from "../../ui/sonner";
 import { AnimatedGridPattern } from "../../ui/animated-grid-pattern";
 import { cn } from "@/utils/cn";
 import HomeNavbar from "./navbar";
 import { useEffect } from "react";
+import { protectedRoutes } from "@/config/routes";
 
 const HomeLayout: React.FC = () =>{ 
 
   const { isAuthenticated } = useAuth();
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const location = useLocation();
 
   // useEffect(() => {
   //   if (!isAuthenticated) {
   //     navigate("/login", { replace: true })
   //   }
   // }, [isAuthenticated, navigate])
+
+  if(location.pathname === protectedRoutes.ROOT) {
+    navigate(protectedRoutes.PRODUCTS);
+  }
 
   return (
     <>

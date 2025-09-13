@@ -15,16 +15,16 @@ const AuthLayout: React.FC = () => {
   const navigate = useNavigate()
 
   // Determines where to redirect after login/authenticated
-  // const from = location.state?.from?.pathname || protectedRoutes.ROOT 
+  const from = location.state?.from?.pathname || protectedRoutes.ROOT 
 
-  // useEffect(() => {
-  //   if (isAuthenticated) {
-  //     navigate(from, { replace: true })
-  //   } else 
-  //   if (location.pathname === unprotectedRoutes.ROOT) {
-  //     navigate(unprotectedRoutes.LOGIN, { replace: true })
-  //   }
-  // }, [isAuthenticated, navigate, from, location])
+  useEffect(() => {
+    // if (isAuthenticated) {
+    //   navigate(from, { replace: true })
+    // } else 
+    if (location.pathname === unprotectedRoutes.ROOT) {
+      navigate(unprotectedRoutes.LOGIN, { replace: true })
+    }
+  }, [isAuthenticated, navigate, from, location])
 
   return (
     <>
